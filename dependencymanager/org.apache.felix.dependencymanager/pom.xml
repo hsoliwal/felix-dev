@@ -23,12 +23,12 @@
     <parent>
         <groupId>org.apache.felix</groupId>
         <artifactId>dependencymanager-parent</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
+        <version>1.0.3-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>org.apache.felix.dependencymanager</artifactId>
-    <version>5.0.1-SNAPSHOT</version>
+    <version>5.0.3-SNAPSHOT</version>
     <packaging>bundle</packaging>
 
     <name>Apache Felix Dependency Manager</name>
@@ -42,6 +42,13 @@
     </scm>
 
     <dependencies>
+        <!-- embedded framework used by FELIX6874_ParallelStartTest (first, so its org.osgi.framework classes are used) -->
+        <dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.framework</artifactId>
+            <version>${framework.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>osgi.core</artifactId>
@@ -106,9 +113,9 @@
                 </configuration>
             </plugin>
             <plugin>
-                <!-- tags this bundle as <artifactId>-<version> when a release is performed, see the parent pom -->
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
+                <!-- takes part in the release of individual bundles, see the release-bundles profile of the parent pom -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
